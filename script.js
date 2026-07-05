@@ -26,9 +26,15 @@ const Gameboard = (() => {
     board[index] = mark;
   };
 
+  // Reset board
+  const resetBoard = () => {
+    board = ["", "", "", "", "", "", "", "", ""];
+  };
+
   return {
     getBoard,
     setCell,
+    resetBoard,
   };
 })();
 
@@ -70,11 +76,23 @@ const GameController = (() => {
     ];
 
     return winPatterns.some((pattern) =>
-      pattern.every((index) => board[index] === activePlayer.mark)
+      pattern.every((index) => board[index] === activePlayer.mark),
     );
   };
 
-  
+  // Check for tie
+  const checkTie = () => {
+    const board = Gameboard.getBoard();
+    return board.every((cell) => cell !== "") && !checkWin();
+  };
+
+  // End game
+  const endGame = () => {
+    if (checkWin()) return `${activePlayer.name} wins!`;
+    if (checkTie()) return "It's a tie!";
+  };
+
+  return { opener, switchPlayer, placeMarker, checkWin, checkTie };
 })();
 
 const player = createPlayer("Player", "X");
