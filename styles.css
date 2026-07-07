@@ -1,0 +1,87 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+.container {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 24px;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.panel {
+    margin-bottom: 16px;
+}
+
+.label,
+.status {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+.marker-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.marker-buttons button,
+.reset-button {
+    background: #1f6feb;
+    color: #fff;
+}
+
+.board {
+    width: 100%;
+    max-width: 320px;
+    margin: 18px auto;
+    border-collapse: collapse;
+}
+
+.cell {
+    width: 33.33%;
+    height: 90px;
+    border: 3px solid #222;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cell:hover {
+    background: #eef4ff;
+}
+
+.reset-button {
+    margin-top: 8px;
+}
